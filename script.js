@@ -1,5 +1,54 @@
 ﻿// =========================================================
-// 1. WEB AUDIO SYNTH SOUND ENGINE (ZERO EXTERNAL FILES)
+// 1. ANTI-EXIT SMART BACK BUTTON & HOME NAVIGATION HANDLER
+// =========================================================
+const projModal = document.getElementById("project-modal");
+const trophyModal = document.getElementById("trophy-modal");
+const contactModal = document.getElementById("contact-modal");
+const termModal = document.getElementById("terminal-modal");
+const jarvisWin = document.getElementById("jarvis-window");
+
+function isAnyOverlayOpen() {
+  return (
+    projModal.classList.contains("active") ||
+    trophyModal.classList.contains("active") ||
+    contactModal.classList.contains("active") ||
+    termModal.classList.contains("active") ||
+    jarvisWin.classList.contains("active") ||
+    gameRunning
+  );
+}
+
+function pushAppState() {
+  try {
+    history.pushState({ cyberOS: true }, "", "#active");
+  } catch (e) {}
+}
+
+function closeAllModalsAndGoHome() {
+  stopGames();
+  overlay.classList.remove("hidden");
+  projModal.classList.remove("active");
+  trophyModal.classList.remove("active");
+  contactModal.classList.remove("active");
+  termModal.classList.remove("active");
+  jarvisWin.classList.remove("active");
+  document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+  updateMobileNav("home");
+}
+
+// Intercept Mobile Hardware Back Button so it returns to Home instead of exiting!
+window.addEventListener("popstate", () => {
+  if (isAnyOverlayOpen()) {
+    closeAllModalsAndGoHome();
+  }
+});
+
+document.getElementById("arcade-exit-home").addEventListener("click", () => { sfx.click(); closeAllModalsAndGoHome(); });
+document.getElementById("overlay-home-btn").addEventListener("click", () => { sfx.click(); closeAllModalsAndGoHome(); });
+document.getElementById("term-home-btn").addEventListener("click", () => { sfx.click(); closeAllModalsAndGoHome(); });
+
+// =========================================================
+// 2. WEB AUDIO SYNTH SOUND ENGINE
 // =========================================================
 let soundEnabled = true;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -21,7 +70,8 @@ function playTone(freq, type = "sine", duration = 0.08, vol = 0.06) {
 
 const sfx = {
   click: () => playTone(620, "sine", 0.06, 0.05),
-  laser: () => playTone(880, "sawtooth", 0.07, 0.03),
+  laser: () => playTone(880, "sawtooth", 0.06, 0.025),
+  jump: () => playTone(460, "triangle", 0.09, 0.05),
   hit: () => playTone(180, "square", 0.12, 0.06),
   eat: () => { playTone(520, "sine", 0.06, 0.06); setTimeout(() => playTone(780, "sine", 0.08, 0.06), 60); },
   achievement: () => {
@@ -38,42 +88,49 @@ document.getElementById("sound-toggle").addEventListener("click", (e) => {
 });
 
 // =========================================================
-// 2. GAMIFIED ACHIEVEMENT SYSTEM
+// 3. PERSISTENT ACHIEVEMENT SYSTEM (SAVED IN LOCALSTORAGE)
 // =========================================================
-const achievements = {
+const defaultAchievements = {
   explorer: { title: "System Inspector", desc: "Inspected a project blueprint", unlocked: false },
-  hacker: { title: "Terminal Hacker", desc: "Executed a command in TanmayOS", unlocked: false },
-  gamer: { title: "Arcade Champion", desc: "Scored 30+ points in the Arcade", unlocked: false },
+  hacker: { title: "Terminal Hacker", desc: "Opened TanmayOS Terminal", unlocked: false },
+  gamer: { title: "Arcade Champion", desc: "Scored 30+ points in any game", unlocked: false },
   jarvis: { title: "AI Conversationalist", desc: "Chatted with Mini-JARVIS AI", unlocked: false }
 };
+
+let achievements = JSON.parse(localStorage.getItem("tanmay_os_trophies")) || defaultAchievements;
+
+function refreshTrophyBadge() {
+  const count = Object.values(achievements).filter(a => a.unlocked).length;
+  document.getElementById("trophy-count").textContent = count;
+}
+refreshTrophyBadge();
 
 function unlockAchievement(key) {
   if (!achievements[key] || achievements[key].unlocked) return;
   achievements[key].unlocked = true;
+  localStorage.setItem("tanmay_os_trophies", JSON.stringify(achievements));
+  refreshTrophyBadge();
   sfx.achievement();
-
-  const unlockedCount = Object.values(achievements).filter(a => a.unlocked).length;
-  document.getElementById("trophy-count").textContent = unlockedCount;
 
   const toast = document.createElement("div");
   toast.className = "toast";
-  toast.innerHTML = `<span>🏆 ACHIEVEMENT UNLOCKED!</span>${achievements[key].title} — ${achievements[key].desc}`;
+  toast.innerHTML = `<span>🏆 BADGE UNLOCKED!</span>${achievements[key].title} — ${achievements[key].desc}`;
   document.getElementById("toast-container").appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
+  setTimeout(() => toast.remove(), 3800);
 }
 
-const trophyModal = document.getElementById("trophy-modal");
 document.getElementById("open-trophies").addEventListener("click", () => {
   sfx.click();
+  pushAppState();
   const list = document.getElementById("trophy-list");
   list.innerHTML = Object.values(achievements).map(a => `
     <div class="trophy-item ${a.unlocked ? "unlocked" : ""}">
       <div>
         <strong>${a.unlocked ? "🏆" : "🔒"} ${a.title}</strong>
-        <p style="font-size:0.8rem; color:var(--text-muted);">${a.desc}</p>
+        <p style="font-size:0.78rem; color:var(--text-muted);">${a.desc}</p>
       </div>
-      <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--primary);">
-        ${a.unlocked ? "UNLOCKED" : "LOCKED"}
+      <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--primary);">
+        ${a.unlocked ? "SAVED" : "LOCKED"}
       </span>
     </div>
   `).join("");
@@ -82,13 +139,13 @@ document.getElementById("open-trophies").addEventListener("click", () => {
 document.getElementById("close-trophy-modal").addEventListener("click", () => trophyModal.classList.remove("active"));
 
 // =========================================================
-// 3. TYPEWRITER, THEME SWITCHER & VISUAL FX
+// 4. TYPEWRITER, THEME SWITCHER & MOBILE DOCK
 // =========================================================
 const roles = [
   "Full-Stack Web Architect.",
   "AI & Automation Engineer.",
   "Digital Creator (@tanmay3.0).",
-  "Interactive System Builder."
+  "Mobile-First System Builder."
 ];
 let roleIndex = 0, charIndex = 0, isDeleting = false;
 const typeTarget = document.getElementById("typewriter");
@@ -127,39 +184,33 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) entry.target.classList.add("visible");
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
+function updateMobileNav(targetId) {
+  document.querySelectorAll(".mob-nav-item").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-target") === targetId);
+  });
+}
+document.querySelectorAll(".mob-nav-item[data-target]").forEach(link => {
+  link.addEventListener("click", () => {
+    sfx.click();
+    updateMobileNav(link.getAttribute("data-target"));
+  });
+});
+
+// Desktop Cursor
 const cursorDot = document.getElementById("cursor-dot");
 const cursorRing = document.getElementById("cursor-ring");
 window.addEventListener("mousemove", (e) => {
+  if (window.innerWidth <= 768) return;
   cursorDot.style.left = `${e.clientX}px`;
   cursorDot.style.top = `${e.clientY}px`;
   cursorRing.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 220, fill: "forwards" });
 });
 
-document.querySelectorAll(".spotlight-card").forEach((card) => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-  });
-});
-
-document.querySelectorAll(".tilt-card").forEach((card) => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -5;
-    const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 5;
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-  });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-  });
-});
-
 // =========================================================
-// 4. PROJECT BLUEPRINT MODALS & CONTACT
+// 5. PROJECT BLUEPRINT MODALS & CONTACT
 // =========================================================
 const projectData = {
   jarvis: {
@@ -200,10 +251,10 @@ const projectData = {
   }
 };
 
-const projModal = document.getElementById("project-modal");
 document.querySelectorAll(".project-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     sfx.click();
+    pushAppState();
     unlockAchievement("explorer");
     const data = projectData[btn.getAttribute("data-project")];
     document.getElementById("modal-proj-tag").textContent = data.tag;
@@ -216,14 +267,13 @@ document.querySelectorAll(".project-btn").forEach((btn) => {
 });
 document.getElementById("close-project-modal").addEventListener("click", () => projModal.classList.remove("active"));
 
-const contactModal = document.getElementById("contact-modal");
-document.getElementById("open-contact").addEventListener("click", () => { sfx.click(); contactModal.classList.add("active"); });
+document.getElementById("open-contact").addEventListener("click", () => { sfx.click(); pushAppState(); contactModal.classList.add("active"); });
 document.getElementById("close-contact-modal").addEventListener("click", () => contactModal.classList.remove("active"));
 document.getElementById("contact-form").addEventListener("submit", (e) => {
   e.preventDefault();
   sfx.achievement();
   const name = document.getElementById("sender-name").value.trim();
-  document.getElementById("contact-feedback").textContent = `✅ Signal transmitted from ${name}! DM @tanmay.sahu.45 for instant response.`;
+  document.getElementById("contact-feedback").textContent = `✅ Signal received from ${name}! DM @tanmay.sahu.45 for instant reply.`;
   e.target.reset();
 });
 
@@ -234,12 +284,12 @@ document.getElementById("copy-handle-btn").addEventListener("click", () => {
   document.getElementById("copy-status-sub").textContent = "@tanmay.sahu.45 copied to clipboard";
   setTimeout(() => {
     document.getElementById("copy-status-title").textContent = "Copy Creator Handle";
-    document.getElementById("copy-status-sub").textContent = "Click to copy @tanmay.sahu.45";
+    document.getElementById("copy-status-sub").textContent = "Tap to copy @tanmay.sahu.45";
   }, 2500);
 });
 
 // =========================================================
-// 5. PLAYABLE ARCADE ENGINE (BUG BLASTER + NEON SNAKE)
+// 6. TOUCH-NATIVE 3-GAME ARCADE ENGINE
 // =========================================================
 const arcadeCanvas = document.getElementById("arcade-canvas");
 const actx = arcadeCanvas.getContext("2d");
@@ -253,11 +303,12 @@ const bestEl = document.getElementById("game-best");
 let activeGame = "shooter";
 let gameRunning = false;
 let score = 0;
-let bestScores = { shooter: 0, snake: 0 };
+let bestScores = JSON.parse(localStorage.getItem("tanmay_os_scores")) || { shooter: 0, drone: 0, snake: 0 };
+bestEl.textContent = bestScores[activeGame] || 0;
+
 let animId = null;
 let snakeInterval = null;
 
-// Switch Game Tabs
 document.querySelectorAll(".game-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     sfx.click();
@@ -267,14 +318,18 @@ document.querySelectorAll(".game-tab").forEach((tab) => {
     stopGames();
     score = 0;
     scoreEl.textContent = "0";
-    bestEl.textContent = bestScores[activeGame];
+    bestEl.textContent = bestScores[activeGame] || 0;
     overlay.classList.remove("hidden");
+
     if (activeGame === "shooter") {
       overlayTitle.textContent = "BUG BLASTER 3000";
-      overlayDesc.textContent = "Move with Mouse or Left/Right Arrows. Auto-fire engaged! Blast incoming bugs.";
+      overlayDesc.textContent = "Drag your finger across the screen to move & blast incoming bugs!";
+    } else if (activeGame === "drone") {
+      overlayTitle.textContent = "CYBER DRONE TAP";
+      overlayDesc.textContent = "Tap anywhere on the screen to fly through neon firewall gaps!";
     } else {
       overlayTitle.textContent = "NEON CYBER-SNAKE";
-      overlayDesc.textContent = "Use Arrow Keys, WASD, or the D-Pad below to collect glowing Data Nodes.";
+      overlayDesc.textContent = "Swipe on the game screen or tap D-Pad buttons to collect Data Nodes.";
     }
   });
 });
@@ -288,9 +343,10 @@ function stopGames() {
 function updateScore(pts) {
   score += pts;
   scoreEl.textContent = score;
-  if (score > bestScores[activeGame]) {
+  if (score > (bestScores[activeGame] || 0)) {
     bestScores[activeGame] = score;
     bestEl.textContent = score;
+    localStorage.setItem("tanmay_os_scores", JSON.stringify(bestScores));
   }
   if (score >= 30) unlockAchievement("gamer");
 }
@@ -298,33 +354,78 @@ function updateScore(pts) {
 function gameOver(msg) {
   stopGames();
   sfx.hit();
-  overlayTitle.textContent = "SYSTEM CRASHED!";
-  overlayDesc.textContent = `${msg} Final Score: ${score}`;
+  overlayTitle.textContent = "MISSION OVER";
+  overlayDesc.textContent = `${msg} Score: ${score} (Best: ${bestScores[activeGame] || 0})`;
   startBtn.textContent = "PLAY AGAIN ⚡";
   overlay.classList.remove("hidden");
 }
 
+// --- TOUCH & SWIPE GESTURES ON CANVAS ---
+let touchStartX = 0, touchStartY = 0;
+
+arcadeCanvas.addEventListener("touchstart", (e) => {
+  if (!gameRunning) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+
+  if (activeGame === "drone") {
+    drone.vy = -6.2;
+    sfx.jump();
+  } else if (activeGame === "shooter") {
+    const rect = arcadeCanvas.getBoundingClientRect();
+    const scaleX = arcadeCanvas.width / rect.width;
+    ship.x = Math.max(26, Math.min(arcadeCanvas.width - 26, (touch.clientX - rect.left) * scaleX));
+  }
+}, { passive: false });
+
+arcadeCanvas.addEventListener("touchmove", (e) => {
+  if (!gameRunning) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+
+  if (activeGame === "shooter") {
+    const rect = arcadeCanvas.getBoundingClientRect();
+    const scaleX = arcadeCanvas.width / rect.width;
+    ship.x = Math.max(26, Math.min(arcadeCanvas.width - 26, (touch.clientX - rect.left) * scaleX));
+  } else if (activeGame === "snake") {
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    if (Math.abs(dx) > 22 || Math.abs(dy) > 22) {
+      if (Math.abs(dx) > Math.abs(dy)) {
+        handleDirection(dx > 0 ? "RIGHT" : "LEFT");
+      } else {
+        handleDirection(dy > 0 ? "DOWN" : "UP");
+      }
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }
+  }
+}, { passive: false });
+
+arcadeCanvas.addEventListener("mousedown", () => {
+  if (gameRunning && activeGame === "drone") {
+    drone.vy = -6.2;
+    sfx.jump();
+  }
+});
+
 // --- GAME 1: BUG BLASTER 3000 ---
-let ship = { x: 380, y: 335, w: 36, h: 24 };
-let bullets = [];
-let bugs = [];
-let shootTimer = 0;
-let spawnTimer = 0;
+let ship = { x: 380, y: 350 };
+let bullets = [], bugs = [], shootTimer = 0, spawnTimer = 0;
 const bugLabels = ["BUG", "404", "ERR", "LAG", "NaN"];
 
 arcadeCanvas.addEventListener("mousemove", (e) => {
   if (!gameRunning || activeGame !== "shooter") return;
   const rect = arcadeCanvas.getBoundingClientRect();
   const scaleX = arcadeCanvas.width / rect.width;
-  ship.x = Math.max(24, Math.min(arcadeCanvas.width - 24, (e.clientX - rect.left) * scaleX));
+  ship.x = Math.max(26, Math.min(arcadeCanvas.width - 26, (e.clientX - rect.left) * scaleX));
 });
 
 function startShooter() {
   ship.x = arcadeCanvas.width / 2;
-  bullets = [];
-  bugs = [];
-  score = 0;
-  scoreEl.textContent = "0";
+  bullets = []; bugs = []; score = 0; scoreEl.textContent = "0";
   gameRunning = true;
   overlay.classList.add("hidden");
 
@@ -333,65 +434,55 @@ function startShooter() {
     actx.fillStyle = "#060913";
     actx.fillRect(0, 0, arcadeCanvas.width, arcadeCanvas.height);
 
-    // Subtle Grid
-    actx.strokeStyle = "rgba(255,255,255,0.03)";
-    for (let x = 0; x < arcadeCanvas.width; x += 40) {
-      actx.beginPath(); actx.moveTo(x, 0); actx.lineTo(x, arcadeCanvas.height); actx.stroke();
-    }
-
-    // Auto-shoot
     shootTimer++;
     if (shootTimer % 14 === 0) {
-      bullets.push({ x: ship.x, y: ship.y - 14 });
+      bullets.push({ x: ship.x, y: ship.y - 16 });
       sfx.laser();
     }
 
-    // Spawn bugs
     spawnTimer++;
-    if (spawnTimer % 42 === 0) {
+    if (spawnTimer % 44 === 0) {
       bugs.push({
-        x: Math.random() * (arcadeCanvas.width - 70) + 35,
+        x: Math.random() * (arcadeCanvas.width - 80) + 40,
         y: -20,
-        speed: 2.1 + Math.min(2.5, score * 0.02),
+        speed: 2.0 + Math.min(2.4, score * 0.015),
         label: bugLabels[Math.floor(Math.random() * bugLabels.length)]
       });
     }
 
-    // Draw Ship
+    // Ship
     actx.fillStyle = "#00f5d4";
     actx.beginPath();
-    actx.moveTo(ship.x, ship.y - 16);
-    actx.lineTo(ship.x - 18, ship.y + 14);
-    actx.lineTo(ship.x + 18, ship.y + 14);
+    actx.moveTo(ship.x, ship.y - 18);
+    actx.lineTo(ship.x - 20, ship.y + 14);
+    actx.lineTo(ship.x + 20, ship.y + 14);
     actx.closePath();
     actx.fill();
 
-    // Update & Draw Bullets
+    // Bullets
     actx.fillStyle = "#3a86ff";
     for (let i = bullets.length - 1; i >= 0; i--) {
-      bullets[i].y -= 7;
-      actx.fillRect(bullets[i].x - 2, bullets[i].y, 4, 12);
+      bullets[i].y -= 7.5;
+      actx.fillRect(bullets[i].x - 2.5, bullets[i].y, 5, 14);
       if (bullets[i].y < 0) bullets.splice(i, 1);
     }
 
-    // Update & Draw Bugs
+    // Bugs
     for (let i = bugs.length - 1; i >= 0; i--) {
       const b = bugs[i];
       b.y += b.speed;
-
-      actx.fillStyle = "rgba(255, 42, 109, 0.2)";
+      actx.fillStyle = "rgba(255, 42, 109, 0.22)";
       actx.strokeStyle = "#ff2a6d";
-      actx.lineWidth = 1.5;
-      actx.fillRect(b.x - 24, b.y - 14, 48, 26);
-      actx.strokeRect(b.x - 24, b.y - 14, 48, 26);
+      actx.lineWidth = 2;
+      actx.fillRect(b.x - 26, b.y - 15, 52, 28);
+      actx.strokeRect(b.x - 26, b.y - 15, 52, 28);
       actx.fillStyle = "#fff";
-      actx.font = "bold 12px JetBrains Mono";
+      actx.font = "bold 13px JetBrains Mono";
       actx.textAlign = "center";
       actx.fillText(b.label, b.x, b.y + 4);
 
-      // Bullet collision
       for (let j = bullets.length - 1; j >= 0; j--) {
-        if (Math.abs(bullets[j].x - b.x) < 26 && Math.abs(bullets[j].y - b.y) < 16) {
+        if (Math.abs(bullets[j].x - b.x) < 28 && Math.abs(bullets[j].y - b.y) < 18) {
           bullets.splice(j, 1);
           bugs.splice(i, 1);
           sfx.hit();
@@ -405,32 +496,93 @@ function startShooter() {
         return;
       }
     }
+    animId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// --- GAME 2: CYBER DRONE (ONE-TAP MOBILE SPECIAL) ---
+let drone = { x: 140, y: 180, vy: 0, r: 14 };
+let pipes = [], pipeTimer = 0;
+
+function startDrone() {
+  drone = { x: 140, y: 180, vy: -4, r: 14 };
+  pipes = []; pipeTimer = 0; score = 0; scoreEl.textContent = "0";
+  gameRunning = true;
+  overlay.classList.add("hidden");
+
+  function loop() {
+    if (!gameRunning || activeGame !== "drone") return;
+    actx.fillStyle = "#060913";
+    actx.fillRect(0, 0, arcadeCanvas.width, arcadeCanvas.height);
+
+    drone.vy += 0.32;
+    drone.y += drone.vy;
+
+    pipeTimer++;
+    if (pipeTimer % 95 === 0) {
+      const gap = 128;
+      const topH = Math.random() * (arcadeCanvas.height - gap - 90) + 45;
+      pipes.push({ x: arcadeCanvas.width, topH, gap, passed: false });
+    }
+
+    // Draw Drone
+    actx.fillStyle = "#00f5d4";
+    actx.beginPath();
+    actx.arc(drone.x, drone.y, drone.r, 0, Math.PI * 2);
+    actx.fill();
+    actx.strokeStyle = "#fff";
+    actx.lineWidth = 2;
+    actx.stroke();
+
+    for (let i = pipes.length - 1; i >= 0; i--) {
+      const p = pipes[i];
+      p.x -= 3.4;
+
+      actx.fillStyle = "#ff2a6d";
+      actx.fillRect(p.x, 0, 44, p.topH);
+      actx.fillRect(p.x, p.topH + p.gap, 44, arcadeCanvas.height - (p.topH + p.gap));
+
+      if (!p.passed && p.x + 44 < drone.x) {
+        p.passed = true;
+        sfx.eat();
+        updateScore(10);
+      }
+
+      if (
+        drone.x + drone.r > p.x && drone.x - drone.r < p.x + 44 &&
+        (drone.y - drone.r < p.topH || drone.y + drone.r > p.topH + p.gap)
+      ) {
+        gameOver("Drone hit a laser firewall!");
+        return;
+      }
+
+      if (p.x < -50) pipes.splice(i, 1);
+    }
+
+    if (drone.y < 10 || drone.y > arcadeCanvas.height - 10) {
+      gameOver("Drone lost altitude!");
+      return;
+    }
 
     animId = requestAnimationFrame(loop);
   }
   loop();
 }
 
-// --- GAME 2: NEON CYBER-SNAKE ---
-let snake = [];
-let snakeDir = "RIGHT";
-let food = { x: 200, y: 200 };
+// --- GAME 3: NEON CYBER-SNAKE ---
+let snake = [], snakeDir = "RIGHT", food = { x: 200, y: 200 };
 const box = 20;
 
 function spawnFood() {
   const cols = Math.floor(arcadeCanvas.width / box);
   const rows = Math.floor(arcadeCanvas.height / box);
-  food = {
-    x: Math.floor(Math.random() * cols) * box,
-    y: Math.floor(Math.random() * rows) * box
-  };
+  food = { x: Math.floor(Math.random() * cols) * box, y: Math.floor(Math.random() * rows) * box };
 }
 
 function startSnake() {
   snake = [{ x: 160, y: 180 }, { x: 140, y: 180 }, { x: 120, y: 180 }];
-  snakeDir = "RIGHT";
-  score = 0;
-  scoreEl.textContent = "0";
+  snakeDir = "RIGHT"; score = 0; scoreEl.textContent = "0";
   spawnFood();
   gameRunning = true;
   overlay.classList.add("hidden");
@@ -440,13 +592,11 @@ function startSnake() {
     actx.fillStyle = "#060913";
     actx.fillRect(0, 0, arcadeCanvas.width, arcadeCanvas.height);
 
-    // Draw Food
     actx.fillStyle = "#ff2a6d";
     actx.beginPath();
     actx.arc(food.x + box / 2, food.y + box / 2, 8, 0, Math.PI * 2);
     actx.fill();
 
-    // Move Head
     let headX = snake[0].x;
     let headY = snake[0].y;
     if (snakeDir === "LEFT") headX -= box;
@@ -454,13 +604,12 @@ function startSnake() {
     if (snakeDir === "UP") headY -= box;
     if (snakeDir === "DOWN") headY += box;
 
-    // Wall or Self Collision
     if (
       headX < 0 || headX >= arcadeCanvas.width ||
       headY < 0 || headY >= arcadeCanvas.height ||
       snake.some(seg => seg.x === headX && seg.y === headY)
     ) {
-      gameOver("Snake collided with the grid!");
+      gameOver("Snake hit the grid wall!");
       return;
     }
 
@@ -474,27 +623,29 @@ function startSnake() {
     }
     snake.unshift(newHead);
 
-    // Draw Snake
     snake.forEach((seg, idx) => {
       actx.fillStyle = idx === 0 ? "#00f5d4" : "rgba(0, 245, 212, 0.55)";
       actx.fillRect(seg.x + 1, seg.y + 1, box - 2, box - 2);
     });
-  }, 105);
+  }, 115);
 }
 
 startBtn.addEventListener("click", () => {
   sfx.click();
+  pushAppState();
   stopGames();
   if (activeGame === "shooter") startShooter();
+  else if (activeGame === "drone") startDrone();
   else startSnake();
 });
 
-// Keyboard & D-Pad Controls
 function handleDirection(dir) {
   if (!gameRunning) return;
   if (activeGame === "shooter") {
-    if (dir === "LEFT") ship.x = Math.max(24, ship.x - 28);
-    if (dir === "RIGHT") ship.x = Math.min(arcadeCanvas.width - 24, ship.x + 28);
+    if (dir === "LEFT") ship.x = Math.max(26, ship.x - 32);
+    if (dir === "RIGHT") ship.x = Math.min(arcadeCanvas.width - 26, ship.x + 32);
+  } else if (activeGame === "drone") {
+    if (dir === "UP") { drone.vy = -6.2; sfx.jump(); }
   } else if (activeGame === "snake") {
     if (dir === "LEFT" && snakeDir !== "RIGHT") snakeDir = "LEFT";
     if (dir === "RIGHT" && snakeDir !== "LEFT") snakeDir = "RIGHT";
@@ -504,13 +655,13 @@ function handleDirection(dir) {
 }
 
 window.addEventListener("keydown", (e) => {
-  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key) && gameRunning) {
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key) && gameRunning) {
     e.preventDefault();
   }
   const k = e.key.toLowerCase();
   if (k === "arrowleft" || k === "a") handleDirection("LEFT");
   if (k === "arrowright" || k === "d") handleDirection("RIGHT");
-  if (k === "arrowup" || k === "w") handleDirection("UP");
+  if (k === "arrowup" || k === "w" || k === " ") handleDirection("UP");
   if (k === "arrowdown" || k === "s") handleDirection("DOWN");
 });
 
@@ -519,9 +670,8 @@ document.querySelectorAll(".dpad-btn").forEach((btn) => {
 });
 
 // =========================================================
-// 6. FLOATING MINI-JARVIS AI CHATBOT
+// 7. FLOATING MINI-JARVIS AI CHATBOT
 // =========================================================
-const jarvisWin = document.getElementById("jarvis-window");
 const jarvisMsgs = document.getElementById("jarvis-messages");
 const jarvisInput = document.getElementById("jarvis-input");
 
@@ -530,11 +680,12 @@ function toggleJarvis(forceOpen = false) {
   if (forceOpen) jarvisWin.classList.add("active");
   else jarvisWin.classList.toggle("active");
   if (jarvisWin.classList.contains("active")) {
+    pushAppState();
     unlockAchievement("jarvis");
-    jarvisInput.focus();
   }
 }
 document.getElementById("jarvis-launcher").addEventListener("click", () => toggleJarvis());
+document.getElementById("mob-jarvis-btn").addEventListener("click", () => toggleJarvis());
 document.getElementById("trigger-jarvis-demo").addEventListener("click", () => toggleJarvis(true));
 document.getElementById("close-jarvis").addEventListener("click", () => jarvisWin.classList.remove("active"));
 
@@ -550,12 +701,9 @@ function getJarvisReply(q) {
     return "His core arsenal includes HTML5, CSS3, JavaScript (ES6+), Python, Node.js, Express, and Firebase Realtime Cloud.";
   }
   if (text.includes("joke") || text.includes("funny")) {
-    return "Why do programmers prefer dark mode? Because light attracts bugs! Speaking of bugs—try blasting them in the Arcade section above.";
+    return "Why do programmers prefer dark mode? Because light attracts bugs! Try blasting them in Bug Blaster 3000 in the Arcade!";
   }
-  if (text.includes("contact") || text.includes("instagram") || text.includes("youtube")) {
-    return "You can connect with Tanmay on YouTube (@tanmay3.0) or Instagram (@tanmay.sahu.45), or click 'Send Signal' in the hero section!";
-  }
-  return "Interesting query! Ask me about Tanmay's projects, tech stack, socials, or try playing Bug Blaster 3000 in the Arcade!";
+  return "Ask me about Tanmay's projects, tech stack, socials, or try playing the 3 touch games in the Arcade!";
 }
 
 function sendJarvisMessage(text) {
@@ -567,7 +715,7 @@ function sendJarvisMessage(text) {
     jarvisMsgs.innerHTML += `<div class="bot-msg">${reply}</div>`;
     jarvisMsgs.scrollTop = jarvisMsgs.scrollHeight;
     playTone(720, "sine", 0.06, 0.04);
-  }, 300);
+  }, 260);
   jarvisMsgs.scrollTop = jarvisMsgs.scrollHeight;
 }
 
@@ -582,7 +730,7 @@ document.querySelectorAll(".chip-btn").forEach((chip) => {
 });
 
 // =========================================================
-// 7. INTERACTIVE PARTICLE CONSTELLATION BACKGROUND
+// 8. PARTICLE CONSTELLATION BACKGROUND
 // =========================================================
 const bgCanvas = document.getElementById("bg-canvas");
 const bgCtx = bgCanvas.getContext("2d");
@@ -599,9 +747,9 @@ class Particle {
   constructor() {
     this.x = Math.random() * bgCanvas.width;
     this.y = Math.random() * bgCanvas.height;
-    this.vx = (Math.random() - 0.5) * 0.65;
-    this.vy = (Math.random() - 0.5) * 0.65;
-    this.radius = Math.random() * 1.8 + 0.6;
+    this.vx = (Math.random() - 0.5) * 0.55;
+    this.vy = (Math.random() - 0.5) * 0.55;
+    this.radius = Math.random() * 1.6 + 0.5;
   }
   update() {
     this.x += this.vx;
@@ -612,11 +760,12 @@ class Particle {
   draw() {
     bgCtx.beginPath();
     bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    bgCtx.fillStyle = "rgba(255, 255, 255, 0.42)";
+    bgCtx.fillStyle = "rgba(255, 255, 255, 0.4)";
     bgCtx.fill();
   }
 }
-for (let i = 0; i < 65; i++) particles.push(new Particle());
+const particleCount = window.innerWidth < 768 ? 35 : 65;
+for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
 function animateBg() {
   bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
@@ -627,10 +776,10 @@ function animateBg() {
       const dx = particles[i].x - particles[j].x;
       const dy = particles[i].y - particles[j].y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 130) {
+      if (dist < 120) {
         bgCtx.beginPath();
-        bgCtx.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - dist / 130)})`;
-        bgCtx.lineWidth = 0.8;
+        bgCtx.strokeStyle = `rgba(148, 163, 184, ${0.16 * (1 - dist / 120)})`;
+        bgCtx.lineWidth = 0.7;
         bgCtx.moveTo(particles[i].x, particles[i].y);
         bgCtx.lineTo(particles[j].x, particles[j].y);
         bgCtx.stroke();
@@ -642,19 +791,20 @@ function animateBg() {
 animateBg();
 
 // =========================================================
-// 8. HACKER TERMINAL (TANMAYOS v3.0)
+// 9. INTERACTIVE TERMINAL (TANMAYOS v4.0)
 // =========================================================
-const termModal = document.getElementById("terminal-modal");
 const termInput = document.getElementById("terminal-input");
 const termOutput = document.getElementById("terminal-output");
 
 function openTerminal() {
   sfx.click();
+  pushAppState();
   unlockAchievement("hacker");
   termModal.classList.add("active");
   termInput.focus();
 }
 document.getElementById("open-terminal").addEventListener("click", openTerminal);
+document.getElementById("mob-os-btn").addEventListener("click", openTerminal);
 document.getElementById("trigger-terminal-demo").addEventListener("click", openTerminal);
 document.getElementById("close-terminal").addEventListener("click", () => termModal.classList.remove("active"));
 
@@ -683,8 +833,8 @@ termInput.addEventListener("keydown", (e) => {
 
     if (raw === "clear") {
       termOutput.innerHTML = "";
-    } else if (raw === "exit") {
-      termModal.classList.remove("active");
+    } else if (raw === "exit" || raw === "home") {
+      closeAllModalsAndGoHome();
     } else if (raw === "theme") {
       cycleTheme();
       termOutput.innerHTML += `<p class="term-line">🎨 Switched active neon theme.</p>`;

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#04060c" />
   <title>Tanmay Sahu | Cyber-OS & Full-Stack Architect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +11,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Custom Glowing Cursor -->
+  <!-- Custom Glowing Cursor (Desktop Only) -->
   <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
 
@@ -22,9 +23,9 @@
   <!-- Achievement Toast Notification -->
   <div class="toast-container" id="toast-container"></div>
 
-  <!-- Floating Glass HUD Navbar -->
+  <!-- Top Glass HUD Navbar -->
   <header class="navbar">
-    <a href="#home" class="logo">TANMAY<span>.OS</span></a>
+    <a href="#home" class="logo" id="top-home-btn">TANMAY<span>.OS</span></a>
     <nav class="nav-links">
       <a href="#about">Core</a>
       <a href="#projects">Systems</a>
@@ -32,12 +33,12 @@
       <a href="#creator">Network</a>
     </nav>
     <div class="nav-actions">
-      <button class="badge-counter" id="open-trophies" title="View Unlocked Achievements">
+      <button class="badge-counter" id="open-trophies" title="Achievements">
         🏆 <span id="trophy-count">0</span>/4
       </button>
-      <button class="icon-btn" id="sound-toggle" title="Toggle Sci-Fi Sound FX">🔊</button>
-      <button class="icon-btn" id="theme-toggle" title="Switch Neon Theme">🎨</button>
-      <button class="cmd-btn" id="open-terminal" title="Launch Terminal OS">
+      <button class="icon-btn" id="sound-toggle" title="Sound FX">🔊</button>
+      <button class="icon-btn" id="theme-toggle" title="Switch Theme">🎨</button>
+      <button class="cmd-btn" id="open-terminal" title="Terminal OS">
         <span class="pulse-dot"></span> >_ OS
       </button>
     </div>
@@ -47,7 +48,7 @@
     <!-- HERO SECTION -->
     <section class="hero reveal" id="home">
       <div class="hero-badge">
-        <span class="status-indicator"></span> INTERACTIVE PORTFOLIO OS v3.0 • ONLINE
+        <span class="status-indicator"></span> CYBER-OS v4.0 • MOBILE & DESKTOP READY
       </div>
       <h1 class="hero-title">
         Building <span class="gradient-text">Next-Gen</span><br />
@@ -57,26 +58,26 @@
         Welcome to <strong>Tanmay Sahu's</strong> digital universe — <span id="typewriter"></span><span class="cursor-blink">|</span>
       </p>
       <div class="hero-actions">
-        <a href="#arcade" class="btn btn-primary">Play Arcade & Explore 🎮</a>
-        <a href="#projects" class="btn btn-glass">Inspect Systems ⚡</a>
+        <a href="#arcade" class="btn btn-primary">Play 3D & Arcade 🎮</a>
+        <a href="#projects" class="btn btn-glass">Explore Systems ⚡</a>
         <button class="btn btn-glass" id="open-contact">Send Signal ✉️</button>
       </div>
 
-      <!-- Live Interactive Stats -->
+      <!-- Live Stats Bar -->
       <div class="stats-bar">
         <div class="stat-item">
           <h3>03</h3>
-          <p>Core Deployments</p>
+          <p>Core Systems</p>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
-          <h3>02</h3>
-          <p>Playable Mini-Games</p>
+          <h3>03</h3>
+          <p>Touch Games</p>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <h3>JARVIS</h3>
-          <p>Live AI Assistant</p>
+          <p>Live AI Bot</p>
         </div>
       </div>
     </section>
@@ -93,13 +94,13 @@
           <div class="card-icon">🧠</div>
           <h3>Engineering With Zero Limits</h3>
           <p>
-            I don't just write static code—I build interactive ecosystems. From custom GPT-powered study assistants and instant cross-device cloud utilities to high-speed commercial web storefronts, every build is engineered for speed, aesthetics, and real-world impact.
+            I build interactive digital ecosystems—not static pages. From custom GPT-powered study engines and instant cross-device cloud clipboards to responsive commercial web storefronts, every build is engineered for speed and real-world utility.
           </p>
           <div class="tag-row">
             <span class="pill">AI Automation</span>
             <span class="pill">Full-Stack Web</span>
-            <span class="pill">Cloud Architecture</span>
-            <span class="pill">Interactive UI/UX</span>
+            <span class="pill">Cloud Sync</span>
+            <span class="pill">Touch-First UI</span>
           </div>
         </div>
 
@@ -130,10 +131,10 @@
           <div class="card-icon">🚀</div>
           <h3>Interactive Sandbox</h3>
           <p>
-            Want to test this system? Open the built-in Hacker Terminal, chat with Mini-JARVIS in the corner, or beat the high score in the Arcade below!
+            Tap any tool below to test TanmayOS directly on your phone or PC:
           </p>
           <div class="code-snippet">
-            <code>> mode: "MAXIMUM_OVERDRIVE"</code>
+            <code>> status: "100% Mobile Optimized"</code>
           </div>
           <div class="mini-btn-row">
             <button class="mini-action-btn" id="trigger-terminal-demo">Launch Terminal →</button>
@@ -210,37 +211,44 @@
       </div>
     </section>
 
-    <!-- PLAYABLE ARCADE ZONE -->
+    <!-- TOUCH-NATIVE PLAYABLE ARCADE ZONE -->
     <section class="section reveal" id="arcade">
       <div class="section-header">
-        <span class="section-tag">// 03. INTERACTIVE ARCADE ZONE</span>
-        <h2>Play & Unlock Developer Lore</h2>
+        <span class="section-tag">// 03. MOBILE & DESKTOP ARCADE</span>
+        <h2>Play & Unlock Badges</h2>
       </div>
 
       <div class="arcade-shell spotlight-card">
         <div class="arcade-topbar">
           <div class="game-tabs">
-            <button class="game-tab active" data-game="shooter">🚀 Bug Blaster 3000</button>
-            <button class="game-tab" data-game="snake">🐍 Neon Cyber-Snake</button>
+            <button class="game-tab active" data-game="shooter">🚀 Bug Blaster</button>
+            <button class="game-tab" data-game="drone">⚡ Cyber Drone</button>
+            <button class="game-tab" data-game="snake">🐍 Neon Snake</button>
           </div>
-          <div class="arcade-scoreboard">
-            <span>SCORE: <strong id="game-score">0</strong></span>
-            <span>BEST: <strong id="game-best">0</strong></span>
+          <div class="arcade-right-bar">
+            <div class="arcade-scoreboard">
+              <span>SCORE: <strong id="game-score">0</strong></span>
+              <span>BEST: <strong id="game-best">0</strong></span>
+            </div>
+            <button class="exit-home-btn" id="arcade-exit-home" title="Stop Game & Go Home">🏠 Home</button>
           </div>
         </div>
 
         <div class="canvas-wrapper">
-          <canvas id="arcade-canvas" width="760" height="380"></canvas>
+          <canvas id="arcade-canvas" width="760" height="400"></canvas>
           <div class="game-overlay" id="game-overlay">
             <h3 id="overlay-title">BUG BLASTER 3000</h3>
-            <p id="overlay-desc">Move with Mouse or Left/Right Arrows. Auto-fire engaged! Blast incoming bugs to earn points.</p>
-            <button class="btn btn-primary" id="start-game-btn">START MISSION ⚡</button>
+            <p id="overlay-desc">Drag your finger (or mouse) on screen to steer & blast incoming bugs!</p>
+            <div class="overlay-btns">
+              <button class="btn btn-primary" id="start-game-btn">START MISSION ⚡</button>
+              <button class="btn btn-glass" id="overlay-home-btn">🏠 Exit to Home</button>
+            </div>
           </div>
         </div>
 
-        <!-- Mobile / Click Controls for Snake & Shooter -->
+        <!-- Touch D-Pad & Controls -->
         <div class="arcade-controls">
-          <p class="control-hint" id="control-hint">Controls: Move Mouse or Use ← → Arrow Keys (Shooter) | Arrow Keys / WASD (Snake)</p>
+          <p class="control-hint" id="control-hint">Touch & Drag on game screen • Or use D-Pad / Keys</p>
           <div class="dpad">
             <button class="dpad-btn" data-dir="LEFT">◀</button>
             <button class="dpad-btn" data-dir="UP">▲</button>
@@ -281,7 +289,7 @@
           <div class="social-info" style="text-align:left;">
             <span class="platform">INSTANT COPY</span>
             <h3 id="copy-status-title">Copy Creator Handle</h3>
-            <p id="copy-status-sub">Click to copy @tanmay.sahu.45</p>
+            <p id="copy-status-sub">Tap to copy @tanmay.sahu.45</p>
           </div>
           <span class="arrow">📋</span>
         </button>
@@ -290,8 +298,32 @@
   </main>
 
   <footer>
-    <p>Crafted & Engineered by <span>Tanmay Sahu</span> © 2026 • Interactive Cyber-OS Edition</p>
+    <p>Crafted & Engineered by <span>Tanmay Sahu</span> © 2026 • Mobile-First Cyber-OS</p>
   </footer>
+
+  <!-- MOBILE APP BOTTOM NAVIGATION DOCK -->
+  <nav class="mobile-bottom-nav">
+    <a href="#home" class="mob-nav-item active" data-target="home">
+      <span>🏠</span>
+      <small>Home</small>
+    </a>
+    <a href="#projects" class="mob-nav-item" data-target="projects">
+      <span>⚡</span>
+      <small>Systems</small>
+    </a>
+    <a href="#arcade" class="mob-nav-item" data-target="arcade">
+      <span>🎮</span>
+      <small>Arcade</small>
+    </a>
+    <button class="mob-nav-item" id="mob-jarvis-btn">
+      <span>🤖</span>
+      <small>JARVIS</small>
+    </button>
+    <button class="mob-nav-item" id="mob-os-btn">
+      <span>💻</span>
+      <small>OS</small>
+    </button>
+  </nav>
 
   <!-- FLOATING MINI-JARVIS AI CHATBOT -->
   <div class="jarvis-widget">
@@ -304,10 +336,10 @@
             <span>Ask anything about Tanmay</span>
           </div>
         </div>
-        <button class="close-modal" id="close-jarvis">✕</button>
+        <button class="close-modal" id="close-jarvis" title="Back to Home">✕</button>
       </div>
       <div class="jarvis-messages" id="jarvis-messages">
-        <div class="bot-msg">Hello! I'm <strong>JARVIS</strong>, Tanmay's portfolio AI. Ask me about his projects, tech stack, or try a quick prompt below!</div>
+        <div class="bot-msg">Hello! I'm <strong>JARVIS</strong>, Tanmay's portfolio AI. Tap a prompt below or ask me anything!</div>
       </div>
       <div class="jarvis-chips">
         <button class="chip-btn" data-q="Who is Tanmay?">Who is Tanmay?</button>
@@ -341,6 +373,7 @@
         <ul id="modal-proj-features"></ul>
       </div>
       <div class="modal-tech" id="modal-proj-tech"></div>
+      <button class="btn btn-glass modal-back-home" onclick="closeAllModalsAndGoHome()">← Back to Home</button>
     </div>
   </div>
 
@@ -348,12 +381,13 @@
   <div class="modal-backdrop" id="trophy-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-tag">GAMIFIED PROGRESS</span>
+        <span class="modal-tag">SAVED PROGRESS</span>
         <button class="close-modal" id="close-trophy-modal">✕</button>
       </div>
       <h2>Portfolio Achievements</h2>
-      <p class="modal-desc">Explore features across TanmayOS to unlock all 4 badges:</p>
+      <p class="modal-desc">Your unlocked badges are saved automatically:</p>
       <div class="trophy-list" id="trophy-list"></div>
+      <button class="btn btn-glass modal-back-home" onclick="closeAllModalsAndGoHome()">← Back to Home</button>
     </div>
   </div>
 
@@ -373,6 +407,7 @@
         <button type="submit" class="btn btn-primary" style="width:100%; border:none; cursor:pointer;">Transmit Signal ⚡</button>
       </form>
       <p id="contact-feedback" class="feedback-msg"></p>
+      <button class="btn btn-glass modal-back-home" onclick="closeAllModalsAndGoHome()">← Back to Home</button>
     </div>
   </div>
 
@@ -381,18 +416,19 @@
     <div class="terminal-window">
       <div class="terminal-header">
         <div class="dots">
-          <span class="dot red" id="close-terminal"></span>
+          <span class="dot red" id="close-terminal" title="Exit to Home"></span>
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span class="term-title">tanmay@cyber-os:~ (v3.0)</span>
+        <span class="term-title">tanmay@cyber-os:~ (v4.0)</span>
+        <button class="term-exit-btn" id="term-home-btn">🏠 Exit</button>
       </div>
       <div class="terminal-body" id="terminal-output">
-        <p class="term-line">Welcome to <strong>TanmayOS v3.0</strong>. Type <span class="cmd-hint">help</span> for commands.</p>
+        <p class="term-line">Welcome to <strong>TanmayOS v4.0</strong>. Type <span class="cmd-hint">help</span> for commands.</p>
       </div>
       <div class="terminal-input-row">
         <span class="prompt">guest@tanmay:~$</span>
-        <input type="text" id="terminal-input" placeholder="Try: help, whoami, projects, arcade, theme, clear..." autocomplete="off" />
+        <input type="text" id="terminal-input" placeholder="Try: help, whoami, arcade, theme, exit..." autocomplete="off" />
       </div>
     </div>
   </div>

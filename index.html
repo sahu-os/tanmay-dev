@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanmay Sahu | Cyber-OS & Full-Stack Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Glowing Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Interactive Particle Network -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="aurora-glow glow-1"></div>
+  <div class="aurora-glow glow-2"></div>
+
+  <!-- Achievement Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Floating Glass HUD Navbar -->
+  <header class="navbar">
+    <a href="#home" class="logo">TANMAY<span>.OS</span></a>
+    <nav class="nav-links">
+      <a href="#about">Core</a>
+      <a href="#projects">Systems</a>
+      <a href="#arcade" class="arcade-nav-link">🎮 Arcade</a>
+      <a href="#creator">Network</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="badge-counter" id="open-trophies" title="View Unlocked Achievements">
+        🏆 <span id="trophy-count">0</span>/4
+      </button>
+      <button class="icon-btn" id="sound-toggle" title="Toggle Sci-Fi Sound FX">🔊</button>
+      <button class="icon-btn" id="theme-toggle" title="Switch Neon Theme">🎨</button>
+      <button class="cmd-btn" id="open-terminal" title="Launch Terminal OS">
+        <span class="pulse-dot"></span> >_ OS
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero reveal" id="home">
+      <div class="hero-badge">
+        <span class="status-indicator"></span> INTERACTIVE PORTFOLIO OS v3.0 • ONLINE
+      </div>
+      <h1 class="hero-title">
+        Building <span class="gradient-text">Next-Gen</span><br />
+        AI & Web Worlds.
+      </h1>
+      <p class="hero-subtitle">
+        Welcome to <strong>Tanmay Sahu's</strong> digital universe — <span id="typewriter"></span><span class="cursor-blink">|</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#arcade" class="btn btn-primary">Play Arcade & Explore 🎮</a>
+        <a href="#projects" class="btn btn-glass">Inspect Systems ⚡</a>
+        <button class="btn btn-glass" id="open-contact">Send Signal ✉️</button>
+      </div>
+
+      <!-- Live Interactive Stats -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <h3>03</h3>
+          <p>Core Deployments</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <h3>02</h3>
+          <p>Playable Mini-Games</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <h3>JARVIS</h3>
+          <p>Live AI Assistant</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO GRID: IDENTITY & ARSENAL -->
+    <section class="section reveal" id="about">
+      <div class="section-header">
+        <span class="section-tag">// 01. SYSTEM ARCHITECTURE</span>
+        <h2>Developer Identity & Arsenal</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-large spotlight-card">
+          <div class="card-icon">🧠</div>
+          <h3>Engineering With Zero Limits</h3>
+          <p>
+            I don't just write static code—I build interactive ecosystems. From custom GPT-powered study assistants and instant cross-device cloud utilities to high-speed commercial web storefronts, every build is engineered for speed, aesthetics, and real-world impact.
+          </p>
+          <div class="tag-row">
+            <span class="pill">AI Automation</span>
+            <span class="pill">Full-Stack Web</span>
+            <span class="pill">Cloud Architecture</span>
+            <span class="pill">Interactive UI/UX</span>
+          </div>
+        </div>
+
+        <div class="bento-card spotlight-card">
+          <div class="card-icon">⚙️</div>
+          <h3>Core Tech Stack</h3>
+          <div class="skill-bars">
+            <div class="skill">
+              <div class="skill-top"><span>HTML5 / CSS3 / Modern JS</span><span>96%</span></div>
+              <div class="bar"><div style="width:96%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Python & AI Workflows</span><span>92%</span></div>
+              <div class="bar"><div style="width:92%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Node.js & Express APIs</span><span>89%</span></div>
+              <div class="bar"><div style="width:89%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Firebase & Realtime Sync</span><span>91%</span></div>
+              <div class="bar"><div style="width:91%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card spotlight-card">
+          <div class="card-icon">🚀</div>
+          <h3>Interactive Sandbox</h3>
+          <p>
+            Want to test this system? Open the built-in Hacker Terminal, chat with Mini-JARVIS in the corner, or beat the high score in the Arcade below!
+          </p>
+          <div class="code-snippet">
+            <code>> mode: "MAXIMUM_OVERDRIVE"</code>
+          </div>
+          <div class="mini-btn-row">
+            <button class="mini-action-btn" id="trigger-terminal-demo">Launch Terminal →</button>
+            <button class="mini-action-btn" id="trigger-jarvis-demo">Ask JARVIS →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE PROJECTS -->
+    <section class="section reveal" id="projects">
+      <div class="section-header">
+        <span class="section-tag">// 02. FLAGSHIP DEPLOYMENTS</span>
+        <h2>Signature Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card tilt-card spotlight-card">
+          <div>
+            <div class="project-top">
+              <span class="project-number">01</span>
+              <span class="project-badge">AI Engine</span>
+            </div>
+            <h3>JARVIS AI Study Assistant</h3>
+            <p>
+              Custom-engineered AI companion built for rapid concept breakdown, structured notes, and automated study workflows using GPT intelligence.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span>
+              <span>GPT Engine</span>
+              <span>Automation</span>
+            </div>
+          </div>
+          <button class="project-btn" data-project="jarvis">Inspect Blueprint →</button>
+        </article>
+
+        <article class="project-card tilt-card spotlight-card">
+          <div>
+            <div class="project-top">
+              <span class="project-number">02</span>
+              <span class="project-badge">Cloud Sync</span>
+            </div>
+            <h3>Universal Cloud Clipboard</h3>
+            <p>
+              Instant cross-device text & code transfer system (`copy-sys`). Copy on desktop, paste on mobile in milliseconds with cloud sync.
+            </p>
+            <div class="tech-tags">
+              <span>JavaScript</span>
+              <span>Firebase</span>
+              <span>Realtime DB</span>
+            </div>
+          </div>
+          <button class="project-btn" data-project="clipboard">Inspect Blueprint →</button>
+        </article>
+
+        <article class="project-card tilt-card spotlight-card">
+          <div>
+            <div class="project-top">
+              <span class="project-number">03</span>
+              <span class="project-badge">Commercial Web</span>
+            </div>
+            <h3>Sahu Kirana & Restaurant</h3>
+            <p>
+              Digital storefront and menu catalog engineered for a local business in Chhindwara—showcasing fresh snacks, sweets, and groceries.
+            </p>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>Modern CSS</span>
+              <span>Responsive UI</span>
+            </div>
+          </div>
+          <button class="project-btn" data-project="store">Inspect Blueprint →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAYABLE ARCADE ZONE -->
+    <section class="section reveal" id="arcade">
+      <div class="section-header">
+        <span class="section-tag">// 03. INTERACTIVE ARCADE ZONE</span>
+        <h2>Play & Unlock Developer Lore</h2>
+      </div>
+
+      <div class="arcade-shell spotlight-card">
+        <div class="arcade-topbar">
+          <div class="game-tabs">
+            <button class="game-tab active" data-game="shooter">🚀 Bug Blaster 3000</button>
+            <button class="game-tab" data-game="snake">🐍 Neon Cyber-Snake</button>
+          </div>
+          <div class="arcade-scoreboard">
+            <span>SCORE: <strong id="game-score">0</strong></span>
+            <span>BEST: <strong id="game-best">0</strong></span>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="arcade-canvas" width="760" height="380"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <h3 id="overlay-title">BUG BLASTER 3000</h3>
+            <p id="overlay-desc">Move with Mouse or Left/Right Arrows. Auto-fire engaged! Blast incoming bugs to earn points.</p>
+            <button class="btn btn-primary" id="start-game-btn">START MISSION ⚡</button>
+          </div>
+        </div>
+
+        <!-- Mobile / Click Controls for Snake & Shooter -->
+        <div class="arcade-controls">
+          <p class="control-hint" id="control-hint">Controls: Move Mouse or Use ← → Arrow Keys (Shooter) | Arrow Keys / WASD (Snake)</p>
+          <div class="dpad">
+            <button class="dpad-btn" data-dir="LEFT">◀</button>
+            <button class="dpad-btn" data-dir="UP">▲</button>
+            <button class="dpad-btn" data-dir="DOWN">▼</button>
+            <button class="dpad-btn" data-dir="RIGHT">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATOR & SOCIAL HUB -->
+    <section class="section reveal" id="creator">
+      <div class="section-header">
+        <span class="section-tag">// 04. CREATOR NETWORK</span>
+        <h2>Connect & Follow</h2>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://www.youtube.com/@tanmay3.0" target="_blank" rel="noopener noreferrer" class="social-card spotlight-card">
+          <div class="social-info">
+            <span class="platform">YOUTUBE CHANNEL</span>
+            <h3>@tanmay3.0</h3>
+            <p>Tech builds, experiments & digital content</p>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://www.instagram.com/tanmay.sahu.45" target="_blank" rel="noopener noreferrer" class="social-card spotlight-card">
+          <div class="social-info">
+            <span class="platform">INSTAGRAM</span>
+            <h3>@tanmay.sahu.45</h3>
+            <p>Behind the scenes, setups & updates</p>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <button class="social-card spotlight-card action-card-btn" id="copy-handle-btn">
+          <div class="social-info" style="text-align:left;">
+            <span class="platform">INSTANT COPY</span>
+            <h3 id="copy-status-title">Copy Creator Handle</h3>
+            <p id="copy-status-sub">Click to copy @tanmay.sahu.45</p>
+          </div>
+          <span class="arrow">📋</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Crafted & Engineered by <span>Tanmay Sahu</span> © 2026 • Interactive Cyber-OS Edition</p>
+  </footer>
+
+  <!-- FLOATING MINI-JARVIS AI CHATBOT -->
+  <div class="jarvis-widget">
+    <div class="jarvis-window" id="jarvis-window">
+      <div class="jarvis-header">
+        <div class="jarvis-title-group">
+          <span class="jarvis-orb-mini"></span>
+          <div>
+            <h4>JARVIS Mini-AI</h4>
+            <span>Ask anything about Tanmay</span>
+          </div>
+        </div>
+        <button class="close-modal" id="close-jarvis">✕</button>
+      </div>
+      <div class="jarvis-messages" id="jarvis-messages">
+        <div class="bot-msg">Hello! I'm <strong>JARVIS</strong>, Tanmay's portfolio AI. Ask me about his projects, tech stack, or try a quick prompt below!</div>
+      </div>
+      <div class="jarvis-chips">
+        <button class="chip-btn" data-q="Who is Tanmay?">Who is Tanmay?</button>
+        <button class="chip-btn" data-q="Show projects">Projects</button>
+        <button class="chip-btn" data-q="Tech stack">Tech Stack</button>
+        <button class="chip-btn" data-q="Tell a tech joke">Tech Joke</button>
+      </div>
+      <form class="jarvis-input-form" id="jarvis-form">
+        <input type="text" id="jarvis-input" placeholder="Ask JARVIS..." autocomplete="off" />
+        <button type="submit">➤</button>
+      </form>
+    </div>
+    <button class="jarvis-launcher" id="jarvis-launcher" title="Talk to JARVIS AI">
+      <span class="orb-ring"></span>
+      🤖
+    </button>
+  </div>
+
+  <!-- MODALS -->
+  <!-- 1. Project Blueprint Modal -->
+  <div class="modal-backdrop" id="project-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-tag" id="modal-proj-tag">SYSTEM ARCHITECTURE</span>
+        <button class="close-modal" id="close-project-modal">✕</button>
+      </div>
+      <h2 id="modal-proj-title">Project Title</h2>
+      <p class="modal-desc" id="modal-proj-desc">Description</p>
+      <div class="modal-specs">
+        <h4>Core Capabilities:</h4>
+        <ul id="modal-proj-features"></ul>
+      </div>
+      <div class="modal-tech" id="modal-proj-tech"></div>
+    </div>
+  </div>
+
+  <!-- 2. Achievements Modal -->
+  <div class="modal-backdrop" id="trophy-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-tag">GAMIFIED PROGRESS</span>
+        <button class="close-modal" id="close-trophy-modal">✕</button>
+      </div>
+      <h2>Portfolio Achievements</h2>
+      <p class="modal-desc">Explore features across TanmayOS to unlock all 4 badges:</p>
+      <div class="trophy-list" id="trophy-list"></div>
+    </div>
+  </div>
+
+  <!-- 3. Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-tag">DIRECT SIGNAL</span>
+        <button class="close-modal" id="close-contact-modal">✕</button>
+      </div>
+      <h2>Connect With Tanmay</h2>
+      <p class="modal-desc">Drop a message or collaboration idea below.</p>
+      <form id="contact-form" class="contact-form">
+        <input type="text" id="sender-name" placeholder="Your Name" required />
+        <input type="text" id="sender-contact" placeholder="Your Instagram / Email" required />
+        <textarea id="sender-msg" rows="3" placeholder="Your message..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%; border:none; cursor:pointer;">Transmit Signal ⚡</button>
+      </form>
+      <p id="contact-feedback" class="feedback-msg"></p>
+    </div>
+  </div>
+
+  <!-- 4. Interactive Terminal Modal -->
+  <div class="modal-backdrop" id="terminal-modal">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="dots">
+          <span class="dot red" id="close-terminal"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="term-title">tanmay@cyber-os:~ (v3.0)</span>
+      </div>
+      <div class="terminal-body" id="terminal-output">
+        <p class="term-line">Welcome to <strong>TanmayOS v3.0</strong>. Type <span class="cmd-hint">help</span> for commands.</p>
+      </div>
+      <div class="terminal-input-row">
+        <span class="prompt">guest@tanmay:~$</span>
+        <input type="text" id="terminal-input" placeholder="Try: help, whoami, projects, arcade, theme, clear..." autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

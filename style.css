@@ -38,16 +38,28 @@ body.theme-gold {
 html {
   background-color: var(--bg-dark);
   scroll-behavior: smooth;
-  overflow-y: auto;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
 }
+
 body {
-  background-color: var(--bg-dark);
+  background-color: transparent;
   color: var(--text-main);
   font-family: var(--font-sans);
+  min-height: 100vh;
   overflow-x: clip;
+  overflow-y: visible;
   line-height: 1.6;
   touch-action: pan-y;
 }
+
+#bg-canvas, .aurora-glow, .cursor-dot, .cursor-ring {
+  pointer-events: none !important;
+}
+
+
 
 /* Custom Cursor (Desktop) */
 .cursor-dot, .cursor-ring {
@@ -864,4 +876,5 @@ footer span { color: var(--primary); font-weight: 700; }
   .cursor-dot, .cursor-ring { display: none !important; }
   #arcade-canvas { height: 310px; }
 }
+
 

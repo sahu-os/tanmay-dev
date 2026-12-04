@@ -334,7 +334,7 @@ document.querySelectorAll(".game-tab").forEach((tab) => {
   });
 });
 
-function stopGames() {
+function stopGames() { if (typeof arcadeCanvas !== "undefined") arcadeCanvas.style.touchAction = "pan-y";
   gameRunning = false;
   if (animId) cancelAnimationFrame(animId);
   if (snakeInterval) clearInterval(snakeInterval);
@@ -427,7 +427,7 @@ function startShooter() {
   ship.x = arcadeCanvas.width / 2;
   bullets = []; bugs = []; score = 0; scoreEl.textContent = "0";
   gameRunning = true;
-  overlay.classList.add("hidden");
+  overlay.classList.add("hidden"); arcadeCanvas.style.touchAction = "none";
 
   function loop() {
     if (!gameRunning || activeGame !== "shooter") return;
@@ -509,7 +509,7 @@ function startDrone() {
   drone = { x: 140, y: 180, vy: -4, r: 14 };
   pipes = []; pipeTimer = 0; score = 0; scoreEl.textContent = "0";
   gameRunning = true;
-  overlay.classList.add("hidden");
+  overlay.classList.add("hidden"); arcadeCanvas.style.touchAction = "none";
 
   function loop() {
     if (!gameRunning || activeGame !== "drone") return;
@@ -585,7 +585,7 @@ function startSnake() {
   snakeDir = "RIGHT"; score = 0; scoreEl.textContent = "0";
   spawnFood();
   gameRunning = true;
-  overlay.classList.add("hidden");
+  overlay.classList.add("hidden"); arcadeCanvas.style.touchAction = "none";
 
   snakeInterval = setInterval(() => {
     if (!gameRunning || activeGame !== "snake") return;
@@ -852,3 +852,4 @@ termInput.addEventListener("keydown", (e) => {
     termOutput.scrollTop = termOutput.scrollHeight;
   }
 });
+

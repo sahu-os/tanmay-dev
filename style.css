@@ -35,13 +35,18 @@ body.theme-gold {
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
+  background-color: var(--bg-dark);
+  scroll-behavior: smooth;
+  overflow-y: auto;
+}
+body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
-  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 /* Custom Cursor (Desktop) */
@@ -467,13 +472,13 @@ html, body {
   overflow: hidden;
   border: 1px solid var(--card-border);
   background: #060913;
-  touch-action: none;
+  touch-action: pan-y;
 }
 #arcade-canvas {
   display: block;
   width: 100%;
   height: 340px;
-  touch-action: none;
+  touch-action: pan-y;
 }
 .game-overlay {
   position: absolute;
@@ -859,3 +864,4 @@ footer span { color: var(--primary); font-weight: 700; }
   .cursor-dot, .cursor-ring { display: none !important; }
   #arcade-canvas { height: 310px; }
 }
+

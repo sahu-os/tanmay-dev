@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- Custom Glowing Cursor (Desktop Only) -->
@@ -39,7 +39,7 @@
       <button class="icon-btn" id="sound-toggle" title="Sound FX">🔊</button>
       <button class="icon-btn" id="theme-toggle" title="Switch Theme">🎨</button>
       <button class="cmd-btn" id="open-terminal" title="Terminal OS">
-        <span class="pulse-dot"></span> >_ OS
+        <span class="pulse-dot"></span><span>OS</span>
       </button>
     </div>
   </header>
@@ -48,7 +48,7 @@
     <!-- HERO SECTION -->
     <section class="hero reveal" id="home">
       <div class="hero-badge">
-        <span class="status-indicator"></span> CYBER-OS v4.0 • MOBILE & DESKTOP READY
+        <span class="status-indicator"></span> CYBER-OS v5.0 • MOBILE & DESKTOP READY
       </div>
       <h1 class="hero-title">
         Building <span class="gradient-text">Next-Gen</span><br />
@@ -67,17 +67,17 @@
       <div class="stats-bar">
         <div class="stat-item">
           <h3>03</h3>
-          <p>Core Systems</p>
+          <p>Systems</p>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <h3>03</h3>
-          <p>Touch Games</p>
+          <p>Games</p>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
-          <h3>JARVIS</h3>
-          <p>Live AI Bot</p>
+          <h3>AI</h3>
+          <p>JARVIS</p>
         </div>
       </div>
     </section>
@@ -238,7 +238,7 @@
           <canvas id="arcade-canvas" width="760" height="400"></canvas>
           <div class="game-overlay" id="game-overlay">
             <h3 id="overlay-title">BUG BLASTER 3000</h3>
-            <p id="overlay-desc">Drag your finger (or mouse) on screen to steer & blast incoming bugs!</p>
+            <p id="overlay-desc">Drag your finger across the screen to move & blast incoming bugs!</p>
             <div class="overlay-btns">
               <button class="btn btn-primary" id="start-game-btn">START MISSION ⚡</button>
               <button class="btn btn-glass" id="overlay-home-btn">🏠 Exit to Home</button>
@@ -302,26 +302,26 @@
   </footer>
 
   <!-- MOBILE APP BOTTOM NAVIGATION DOCK -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <a href="#home" class="mob-nav-item active" data-target="home">
-      <span>🏠</span>
-      <small>Home</small>
+      <span class="mob-ico">🏠</span>
+      <span class="mob-lbl">Home</span>
     </a>
     <a href="#projects" class="mob-nav-item" data-target="projects">
-      <span>⚡</span>
-      <small>Systems</small>
+      <span class="mob-ico">⚡</span>
+      <span class="mob-lbl">Systems</span>
     </a>
     <a href="#arcade" class="mob-nav-item" data-target="arcade">
-      <span>🎮</span>
-      <small>Arcade</small>
+      <span class="mob-ico">🎮</span>
+      <span class="mob-lbl">Arcade</span>
     </a>
-    <button class="mob-nav-item" id="mob-jarvis-btn">
-      <span>🤖</span>
-      <small>JARVIS</small>
+    <button type="button" class="mob-nav-item" id="mob-jarvis-btn">
+      <span class="mob-ico">🤖</span>
+      <span class="mob-lbl">JARVIS</span>
     </button>
-    <button class="mob-nav-item" id="mob-os-btn">
-      <span>💻</span>
-      <small>OS</small>
+    <button type="button" class="mob-nav-item" id="mob-os-btn">
+      <span class="mob-ico">💻</span>
+      <span class="mob-lbl">OS</span>
     </button>
   </nav>
 
@@ -420,11 +420,11 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span class="term-title">tanmay@cyber-os:~ (v4.0)</span>
+        <span class="term-title">tanmay@cyber-os:~ (v5.0)</span>
         <button class="term-exit-btn" id="term-home-btn">🏠 Exit</button>
       </div>
       <div class="terminal-body" id="terminal-output">
-        <p class="term-line">Welcome to <strong>TanmayOS v4.0</strong>. Type <span class="cmd-hint">help</span> for commands.</p>
+        <p class="term-line">Welcome to <strong>TanmayOS v5.0</strong>. Type <span class="cmd-hint">help</span> for commands.</p>
       </div>
       <div class="terminal-input-row">
         <span class="prompt">guest@tanmay:~$</span>
@@ -433,6 +433,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
